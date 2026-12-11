@@ -67,7 +67,7 @@ Here's a description of the content of each file and directory in the root PLUME
     AGENTS.md        : instructions for coding agents (build, tests, practices)
     CHANGES          : change log
     CLAUDE.md        : points Claude Code to AGENTS.md
-    CMakeLists.txt   : experimental CMake build for MSVC/Windows (not the official build system)
+    CMakeLists.txt   : CMake build configuration
     COPYING.LESSER   : license
     Makefile         : makefile
     Makefile.conf.in : template configuration makefile
@@ -76,7 +76,7 @@ Here's a description of the content of each file and directory in the root PLUME
     README.md        : this file
     VERSION.txt      : version file
     astyle           : a local version of astyle, used to format code
-    cmake-msvc       : support files for the experimental CMake build
+    cmake            : CMake build support and package templates
     conda            : conda packaging scripts
     configure        : configuration script
     configure.ac     : configuration script (autoconf)
@@ -118,7 +118,7 @@ to select the default explicitly.
 
 Required software on Windows (experimental CMake build):
 
-* [CMake](https://cmake.org) 3.18 or later.
+* [CMake](https://cmake.org) 3.24 or later.
 * Visual Studio 2022, or the Build Tools for Visual Studio, with the
   "Desktop development with C++" workload (MSVC with C++17 support).
 
@@ -275,34 +275,66 @@ A sample modulefile with environment variable will be placed in
 `$HOME/opt/lib/plumed/modulefile`. This can be useful if you want to
 install multiple PLUMED versions side by side and select them with env modules.
 
+### CMake
+
+Build with CMake 3.24 or later and a C++17 compiler.
+
+    cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/path/to/prefix
+    cmake --build build --config Release --parallel
+    cmake --install build --config Release
+
+Standalone builds with single-config generators default to `Release`.
+The default build produces `libplumed.so` (`libplumed.dylib` on macOS,
+`plumed.dll` on Windows). Use `-DBUILD_SHARED_LIBS=OFF` for a static library.
+This library provides both the public API and the kernel. For runtime loading,
+set `PLUMED_KERNEL` to its full path.
+
+Enable native MPI with `-DPLUMED_ENABLE_MPI=ON`. The default uses bundled
+thread-MPI, which can be switched off with `-DPLUMED_ENABLE_THREAD_MPI=OFF`.
+
+Downstream CMake projects link the same target for either kind of library.
+Enable C++ in the downstream project when linking a static library.
+
+```cmake
+find_package(plumed CONFIG REQUIRED)
+target_link_libraries(my_program PRIVATE PLUMED::plumed)
+```
+
+After `find_package`, the non-cache variables `PLUMED_HAVE_<feature>` report
+what was built. For example, `PLUMED_HAVE_PYTHON` is true only if PLUMED
+includes `pycv`, either built in or as a separate extension.
+
+`-DPLUMED_MODULES=none:+colvar:+bias` selects modules using the configure
+syntax. Module requirements come from `module.yml`. Automatic selection
+skips missing dependencies, and explicitly requested modules require them.
+`-DPLUMED_MODULE_PLACEMENT=fourier=kernel` overrides extension placement.
+Separate extensions require a shared kernel, dynamic loading and a Python 3
+interpreter for the extension metadata.
+
+Optional dependencies accept `AUTO`, `ON`, or `OFF` in
+`PLUMED_ENABLE_<feature>`. Set `PLUMED_GPU_BACKEND` to `CUDA`, `HIP`, or `OFF`
+to select the GPU toolchain. OpenACC builds use `./configure` and `make`.
+
+Python embedding defaults to `AUTO`. On Unix, `pycv` requires a Python
+interpreter with a shared library, pybind11 3.0 or newer and NumPy at runtime.
+Set `PLUMED_ENABLE_PYTHON` to `ON` to require embedding support or `OFF`
+to skip detection.
+
+List new sources and public headers in `src/CMakeSources.cmake`. CMake reads
+action registrations from the listed files, including those in disabled modules.
+The `gen_vim` and `gen_json` commands produce editor and input metadata on
+request. Use `./configure` and `make` for the legacy MD patch workflow.
+
 ### Windows
 
-On Windows, PLUMED is compiled with the experimental CMake build
-(`CMakeLists.txt`), from a command prompt or PowerShell where `cmake` is
-available (e.g. the Developer PowerShell for Visual Studio):
-
-    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-    cmake --build build --config Release --parallel
-    cmake --install build --prefix <prefix>
-
-Then `<prefix>\bin\plumed.exe help` runs PLUMED. Useful options, passed to the
-first command:
-
-* `-DPLUMED_SHARED_KERNEL=ON`: build a shared kernel (`plumedKernel.dll`) that
-  can be loaded at run time (`PLUMED_KERNEL`, Python package), instead of a
-  static one to be linked into an MD code;
-* `-DPLUMED_MODULES=...`: the modules to compile, with the syntax of
-  `./configure --enable-modules` (e.g. `+ves:+funnel`, or `all`). The modules
-  that need a library or toolchain unsupported by this build are skipped
-  during automatic selection. An explicit request for one reports the
-  missing capability;
-* `-DPLUMED_MSVC_DEBUG_INFO=ON`: function names in the stack trace of error
-  messages.
+Use the same CMake commands from a Developer PowerShell for Visual Studio.
+The installed command is `<prefix>\bin\plumed.exe`. Use
+`-DPLUMED_MSVC_DEBUG_INFO=ON` to include function names in error stack traces.
 
 A subset of the regression tests is run from Git Bash with
 `.ci/windows-regtests serial` (and `mpi`, with the embedded thread-MPI, and
 `modules`, for optional modules in a build with `-DPLUMED_MODULES=all`). The
-script expects `build/plumed.exe`, as produced by the Ninja generator (add
+script expects `build/bin/plumed.exe`, as produced by the Ninja generator (add
 `-G Ninja` to the first command, in the Developer PowerShell). If you only need
 PLUMED from Python or the `plumed` command line tools, `python -m pip install plumed`
 is simpler.

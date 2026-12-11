@@ -28,22 +28,22 @@ jobs:
           arch: x64
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPLUMED_MSVC_DEBUG_INFO=ON
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPLUMED_MSVC_DEBUG_INFO=ON
 
       - name: Build
         run: cmake --build build --parallel
 
       - name: plumed --version
-        run: ./build/plumed.exe info --version
+        run: ./build/bin/plumed.exe info --version
 
       - name: Smoke test (kt)
-        run: ./build/plumed.exe kt --temp 300
+        run: ./build/bin/plumed.exe kt --temp 300
 
       - name: Check embedded thread-MPI availability
-        run: ./build/plumed.exe --has-thread-mpi
+        run: ./build/bin/plumed.exe --has-thread-mpi
 
       - name: Smoke test (embedded thread-MPI)
-        run: ./build/plumed.exe --tmpi-threads 2 kt --temp 300
+        run: ./build/bin/plumed.exe --tmpi-threads 2 kt --temp 300
 
       # PLUMED_STACK_TRACE=yes (set for the whole workflow): the error message
       # contains the stack, with names from plumed.pdb (PLUMED_MSVC_DEBUG_INFO)
@@ -53,7 +53,7 @@ jobs:
           mkdir -p stacktrace && cd stacktrace
           echo "NOT_AN_ACTION" > plumed.dat
           printf '1\n\nX 0 0 0\n' > traj.xyz
-          if ../build/plumed.exe --no-mpi driver --plumed plumed.dat --ixyz traj.xyz > out.log 2>&1 ; then
+          if ../build/bin/plumed.exe --no-mpi driver --plumed plumed.dat --ixyz traj.xyz > out.log 2>&1 ; then
             echo "an unknown action did not fail" ; exit 1
           fi
           sed -n '/STACK DUMP/,/END STACK DUMP/p' out.log | head -n 30
@@ -62,13 +62,13 @@ jobs:
 
       # File names with non-ASCII characters (e acute and a CJK character, written
       # with [char] to keep this file ASCII), in the arguments and in the input:
-      # plumed.exe uses UTF-8 as its code page (cmake-msvc/plumed.manifest)
+      # plumed.exe uses UTF-8 as its code page (cmake/plumed.manifest)
       - name: Non-ASCII file names
         run: |
           $name = "" + [char]0x00E9 + [char]0x4E2D
           $dir = Join-Path $env:RUNNER_TEMP ("utf8-" + $name)
           New-Item -ItemType Directory -Force $dir | Out-Null
-          $exe = (Resolve-Path build/plumed.exe).Path
+          $exe = (Resolve-Path build/bin/plumed.exe).Path
           $d = $dir.Replace('\','/')
           Set-Content -Path (Join-Path $dir ("traj-" + $name + ".xyz")) -Value "2`n10 10 10`nX 0 0 0`nX 1 2 2" -Encoding utf8NoBOM
           Set-Content -Path (Join-Path $dir ("plumed-" + $name + ".dat")) -Value "d: DISTANCE ATOMS=1,2`nPRINT ARG=d FILE=$d/colvar-$name" -Encoding utf8NoBOM
@@ -91,10 +91,10 @@ jobs:
       # 1 KB of its stack frame: run them with a 1 MB stack.
       - name: Nested cmd calls with a 1 MB stack
         run: |
-          Copy-Item build/plumed.exe build/plumed-1mb.exe
-          editbin /nologo /STACK:1048576 build/plumed-1mb.exe
+          Copy-Item build/bin/plumed.exe build/bin/plumed-1mb.exe
+          editbin /nologo /STACK:1048576 build/bin/plumed-1mb.exe
           if ($LASTEXITCODE -ne 0) { throw "editbin failed" }
-          $exe = (Resolve-Path build/plumed-1mb.exe).Path
+          $exe = (Resolve-Path build/bin/plumed-1mb.exe).Path
           $trajectory = (Resolve-Path regtest/trajectories/trajectory.xyz).Path
           $tests = @(
             @{ name = "rt73"; arguments = @("driver", "--plumed", "plumed.dat", "--trajectory-stride", "1", "--timestep", "0.005", "--ixyz", "trajectory.xyz") },
@@ -118,7 +118,7 @@ jobs:
       # vim syntax files, as "make" does in vim/ (used by plumed vim2html,
       # regtest basic/rt-vimsyntax)
       - name: Generate vim syntax
-        run: ./build/plumed.exe --no-mpi gen_vim --outdir vim --template-dir vim/templates
+        run: ./build/bin/plumed.exe --no-mpi gen_vim --outdir build/lib/plumed/vim --template-dir vim/templates
 
       # See .ci/windows-regtests for the selection. A failed, timed out or
       # not run test fails the job.
@@ -172,7 +172,7 @@ jobs:
           arch: x64
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPLUMED_MODULES=all -DPLUMED_MSVC_DEBUG_INFO=ON
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DPLUMED_MODULES=all -DPLUMED_MSVC_DEBUG_INFO=ON
 
       - name: Build
         run: cmake --build build --parallel
@@ -180,8 +180,8 @@ jobs:
       - name: Enabled modules
         shell: bash
         run: |
-          ./build/plumed.exe info --version
-          grep "^module" src/config/config.txt
+          ./build/bin/plumed.exe info --version
+          grep "^module" build/lib/plumed/src/config/config.txt
 
       - name: Regtests (optional modules)
         id: regtest
@@ -199,7 +199,7 @@ jobs:
           name: windows-all-modules-regtest-results
           path: regtest-results
 
-  # Shared kernel (plumedKernel.dll), as needed by the python interface and by
+  # Shared kernel (plumed.dll), as needed by the python interface and by
   # MD codes loading PLUMED at runtime (PLUMED_KERNEL): plumed.exe linked to the
   # DLL, installation, a small host loading the DLL through Plumed.h, and the
   # python interface (pip install python/) with its tests
@@ -224,22 +224,22 @@ jobs:
           arch: x64
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPLUMED_SHARED_KERNEL=ON -DPLUMED_MSVC_DEBUG_INFO=ON
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DPLUMED_MSVC_DEBUG_INFO=ON
 
       - name: Build
         run: cmake --build build --parallel
 
-      # only the C entry points listed in cmake-msvc/plumedKernel.def
+      # only the C entry points listed in cmake/plumed.def
       - name: Exported symbols
-        run: dumpbin /nologo /exports build/plumedKernel.dll
+        run: dumpbin /nologo /exports build/bin/plumed.dll
 
       - name: plumed --version (linked to the DLL)
-        run: ./build/plumed.exe info --version
+        run: ./build/bin/plumed.exe info --version
 
       - name: Smoke test (kt, embedded thread-MPI)
         run: |
-          ./build/plumed.exe kt --temp 300
-          ./build/plumed.exe --tmpi-threads 2 kt --temp 300
+          ./build/bin/plumed.exe kt --temp 300
+          ./build/bin/plumed.exe --tmpi-threads 2 kt --temp 300
 
       - name: Install
         run: cmake --install build --prefix install
@@ -257,7 +257,7 @@ jobs:
 
       - name: Load the DLL (plumed_create_dlopen and PLUMED_KERNEL)
         run: |
-          $kernel = (Resolve-Path install\bin\plumedKernel.dll).Path
+          $kernel = (Resolve-Path install\bin\plumed.dll).Path
           New-Item -ItemType Directory -Force host-run | Out-Null
           Set-Location host-run
           foreach ($host_exe in "..\host-c.exe", "..\host-cxx.exe") {
@@ -282,7 +282,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install pytest numpy pandas h5py
           Copy-Item ../VERSION.txt PLUMED_VERSION
-          $env:plumed_default_kernel = "${{ runner.temp }}\plumed python\bin\plumedKernel.dll"
+          $env:plumed_default_kernel = "${{ runner.temp }}\plumed python\bin\plumed.dll"
           python -m pip install .
           if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
 
@@ -296,7 +296,7 @@ jobs:
       - name: Kernel selection from python
         working-directory: ${{ runner.temp }}
         run: |
-          $kernel = "${{ runner.temp }}\plumed python\bin\plumedKernel.dll"
+          $kernel = "${{ runner.temp }}\plumed python\bin\plumed.dll"
           $check = @'
           import os, shutil, sys, tempfile
           import plumed

@@ -48,7 +48,7 @@ BUILD_INPUT_DIRS = (
     "patches",
     "vim",
     "fortran",
-    "cmake-msvc",
+    "cmake",
 )
 # build products that might be present in a developer tree
 BUILD_PRODUCTS = ("*.o", "*.d", "*.on", "*.off", "*.mod", "*.smod")
@@ -608,8 +608,12 @@ def _compile_runtime_cmake(source_root: Path, modules: list[str]) -> None:
                 "-B",
                 str(build),
                 "-DCMAKE_BUILD_TYPE=Release",
-                "-DPLUMED_SHARED_KERNEL=ON",
+                "-DBUILD_SHARED_LIBS=ON",
                 "-DPLUMED_PIP_BUNDLE=ON",
+                "-DPLUMED_ENABLE_OPENMP=OFF",
+                "-DPLUMED_ENABLE_BLAS=OFF",
+                "-DPLUMED_GPU_BACKEND=OFF",
+                "-DPLUMED_MODULES=none:" + ":".join("+" + name for name in modules),
                 "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded",
                 # the path compiled in the kernel, which finds its resources
                 # relative to itself (as /plumed_runtime with configure)
@@ -634,6 +638,15 @@ def _compile_runtime_cmake(source_root: Path, modules: list[str]) -> None:
             ],
             cwd=Path(temporary),
         )
+        cli = [str(installed / "bin" / "plumed.exe"), "--no-mpi"]
+        resources = installed / "lib" / "plumed"
+        _run(
+            [*cli, "gen_vim", "--outdir", "vim", "--template-dir", "vim/templates"],
+            cwd=resources,
+        )
+        (resources / "json").mkdir(exist_ok=True)
+        with (resources / "json" / "syntax.json").open("wb") as output:
+            subprocess.run([*cli, "gen_json"], cwd=resources, stdout=output, check=True)
         _stage_runtime(installed)
         dependencies = _dependencies()
         if dependencies is not None:

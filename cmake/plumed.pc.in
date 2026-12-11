@@ -1,0 +1,8 @@
+prefix=${pcfiledir}/@plumed_prefix_from_pkgconfig@
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+Name: plumed
+Description: PLUMED library
+Version: @plumed_version@
+Libs: -L${libdir} -l@plumed_link_name@
+Cflags: -I${includedir} -I${includedir}/plumed

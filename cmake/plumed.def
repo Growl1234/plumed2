@@ -1,0 +1,37 @@
+; Public C interface of the Windows DLL, including runtime loader entry points.
+EXPORTS
+    plumed_symbol_table DATA
+    plumed_symbol_table_reexport
+    plumed_plumedmain_create
+    plumed_plumedmain_cmd
+    plumed_plumedmain_finalize
+    plumed_c2f
+    plumed_c2v
+    plumed_check_valid_nothrow
+    plumed_cmd
+    plumed_cmd_nothrow
+    plumed_cmd_safe
+    plumed_cmd_safe_nothrow
+    plumed_create
+    plumed_create_dlopen
+    plumed_create_dlopen2
+    plumed_create_dlsym
+    plumed_create_invalid
+    plumed_create_reference
+    plumed_create_reference_f
+    plumed_create_reference_v
+    plumed_f2c
+    plumed_finalize
+    plumed_free
+    plumed_gcmd
+    plumed_gcmd_safe
+    plumed_gcreate
+    plumed_gfinalize
+    plumed_ginitialized
+    plumed_global
+    plumed_gvalid
+    plumed_installed
+    plumed_malloc
+    plumed_use_count
+    plumed_v2c
+    plumed_valid

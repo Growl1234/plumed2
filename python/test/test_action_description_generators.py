@@ -137,6 +137,7 @@ class TestActionDescriptionGenerators(unittest.TestCase):
             (source / "src" / "beta").mkdir()
             (source / "src" / "zeta").mkdir()
             (source / "src" / "alpha" / "01-first.cpp").write_text(
+                "// A half-open interval [0, 1)\n"
                 "//+PLUMEDOC TEST DUPLICATE\n"
                 "/*\n"
                 '  summary: "quoted", path \\\\root, tab:\t, Unicode café\n'
@@ -178,16 +179,14 @@ class TestActionDescriptionGenerators(unittest.TestCase):
             if shutil.which("cmake"):
                 cmake_output = base / "cmake"
                 cmake_output.mkdir()
+                script = base / "catalogue.cmake"
+                script.write_text(
+                    f'include("{(ROOT / "cmake/headers.cmake").as_posix()}")\n'
+                    f'file(GLOB sources "{source.as_posix()}/src/*/*.cpp")\n'
+                    f'plumed_catalogue("{cmake_output.as_posix()}" ${{sources}})\n'
+                )
                 subprocess.run(
-                    [
-                        "cmake",
-                        f"-DSRC={source}",
-                        f"-DOUT={cmake_output}",
-                        "-P",
-                        str(
-                            ROOT / "src" / "maketools" / "makeActionDescriptions.cmake"
-                        ),
-                    ],
+                    ["cmake", "-P", str(script)],
                     check=True,
                     capture_output=True,
                     text=True,
