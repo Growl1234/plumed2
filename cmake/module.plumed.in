@@ -1,0 +1,4 @@
+module @module@
+build @plumed_build_id@
+library ../../@plumed_extension_file@
+requires @plumed_extension_use@

@@ -1,0 +1,6 @@
+version short @PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@
+version long @plumed_version@
+version git @plumed_git@
+python_bin @Python3_EXECUTABLE@
+mpiexec @MPIEXEC_EXECUTABLE@
+@plumed_config_status@@plumed_config_options@

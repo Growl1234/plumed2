@@ -93,7 +93,7 @@ def audit_private_exports(
 ) -> None:
     """Audit the linked kernel before packaging on both build systems."""
     if WINDOWS:
-        definition = source / "cmake-msvc" / "plumedKernel.def"
+        definition = source / "cmake" / "plumed.def"
         expected = {
             entry.split()[0]
             for entry in definition.read_text().split("EXPORTS\n", 1)[1].splitlines()

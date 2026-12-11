@@ -1,0 +1,3 @@
+#define PLUMED_MODULE_BUILD_ID "@plumed_build_id@"
+#define PLUMED_MODULE_ABI_SYMBOL plumed_extension_abi_@plumed_build_id@
+#define PLUMED_BUILTIN_MODULES "@plumed_builtin_names@"

@@ -1,6 +1,8 @@
 /*
 
 # Only track modules that are part of the plumed core
+!/CMakeLists.txt
+!/CMakeSources.cmake
 !/Makefile
 !/README
 !/adjmat

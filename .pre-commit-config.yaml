@@ -1,0 +1,9 @@
+fail_fast: false
+exclude: ^(patches|astyle)/
+repos:
+  - repo: https://github.com/cheshirekow/cmake-format-precommit
+    rev: v0.6.13
+    hooks:
+      - id: cmake-format
+        files: ^(CMakeLists\.txt|src/CMake(Lists\.txt|Sources\.cmake)|cmake/.*\.cmake|\.ci/cmake/CMakeLists\.txt)$
+        additional_dependencies: [pyyaml]

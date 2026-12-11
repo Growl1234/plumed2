@@ -23,7 +23,7 @@ Standard builds
 | | Linux | macOS | Windows |
 |---|---|---|---|
 | Build system | `./configure` and `make` | `./configure` and `make` | CMake and Visual Studio (experimental) |
-| Libraries | shared kernel, static archive, wrapper library | same | static kernel (to be linked into an MD code), or shared kernel with `-DPLUMED_SHARED_KERNEL=ON` |
+| Libraries | shared kernel, static archive, wrapper library | same | shared kernel by default; static with `-DBUILD_SHARED_LIBS=OFF` |
 | Modules (see [README.md](README.md#modules-and-plugins)) | any (`--enable-modules`) | any, except the GPU ones | C++ modules with supported dependencies and kernel placement (`-DPLUMED_MODULES`) |
 | Separate extensions (built with the kernel or with `--with-extension-base`, activated with `LOAD MODULE`; building them needs Python 3.8 or later) | yes | yes | no |
 | GPU modules `gpu_cuda_hip` and `gpu_voronoi` (CUDA with nvcc, or HIP with hipcc and `--enable-hip`), in the kernel or as extensions | yes | no | no |
@@ -34,7 +34,7 @@ Standard builds
 | Expressions compiled with asmjit | yes (x86_64 and 64 bit ARM) | yes | yes |
 | Optional libraries (BLAS/LAPACK, zlib, HDF5, FFTW, chemfiles, LibTorch, metatomic, ...) | yes, if found or requested | same | HDF5 and chemfiles (`-DPLUMED_ENABLE_HDF5=ON`, `-DPLUMED_ENABLE_CHEMFILES=ON`); internal BLAS and LAPACK |
 | Plugins, i.e. your own actions (`LOAD`, `plumed --load`, `plumed mklib`), `PLUMED` action with `KERNEL` | yes | yes | no |
-| Shared kernel loaded at run time (`PLUMED_KERNEL`, Python package) | yes | yes | yes, with `-DPLUMED_SHARED_KERNEL=ON` |
+| Shared kernel loaded at run time (`PLUMED_KERNEL`, Python package) | yes | yes | yes (default shared build) |
 | Patching MD codes (`plumed patch`) | yes | yes | no |
 | Tools written as shell scripts | yes | yes | no |
 | Running external programs | yes | yes | no |

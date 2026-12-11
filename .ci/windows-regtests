@@ -38,9 +38,9 @@ export TEST_TIMEOUT=${TEST_TIMEOUT:-120}
 export TIME_BUDGET=${TIME_BUDGET:-2400}
 export DEADLINE=$(( $(date +%s) + TIME_BUDGET ))
 export MODE=$mode
-export PLUMED_PROGRAM_NAME="$root/build/plumed.exe"
+export PLUMED_PROGRAM_NAME="$root/build/bin/plumed.exe"
 # some tests call "plumed" directly from their config hooks
-export PLUMED_PREPEND_PATH="$root/build"
+export PLUMED_PREPEND_PATH="$root/build/bin"
 out="$root/regtest-results/$mode"
 progress="$out/progress.txt"
 mkdir -p "$out"

@@ -24,19 +24,16 @@ class TestCMakeLinkFiles(unittest.TestCase):
                 libdir = prefix / "lib"
                 output = libdir / "plumed" / "src" / "lib"
                 output.mkdir(parents=True)
-                source = root / "removed source checkout"
                 installed_source = libdir / "plumed" / "fortran" / "plumed.f90"
                 installed_source.parent.mkdir()
                 installed_source.write_text("! installed wrapper fixture\n")
                 kernel = libdir / "plumedKernel.lib"
                 kernel.touch()
-                generator = SOURCE_ROOT / "cmake-msvc" / "PlumedInstall.cmake"
+                generator = SOURCE_ROOT / "cmake" / "wheel.cmake"
                 script = root / "check.cmake"
                 script.write_text(
+                    f'set(CMAKE_INSTALL_PREFIX "{prefix.as_posix()}")\n'
                     f'include("{generator.as_posix()}")\n'
-                    f'plumed_write_link_files("{kernel.as_posix()}" '
-                    f'"{libdir.as_posix()}" plumed "{output.as_posix()}" '
-                    f'"{source.as_posix()}")\n'
                     f'include("{output.as_posix()}/Plumed.cmake")\n'
                     f'if(NOT "${{PLUMED_FORTRAN}}" STREQUAL "{installed_source.as_posix()}")\n'
                     '  message(FATAL_ERROR "Fortran source must point into installation")\n'

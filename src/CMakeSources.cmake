@@ -1,0 +1,1400 @@
+# Source inventory. Add new source and public header files here.
+set(plumed_modules
+    adjmat
+    annfunc
+    asmjit
+    bias
+    blas
+    cltools
+    clusters
+    colvar
+    contour
+    core
+    crystdistrib
+    dimred
+    drr
+    eds
+    envsim
+    fisst
+    fkeabf
+    fourier
+    function
+    funnel
+    gemmi
+    generic
+    gpu_cuda_hip
+    gpu_openacc
+    gpu_voronoi
+    gridtools
+    isdb
+    isdb-pytorch
+    kenref
+    landmarks
+    lapack
+    lepton
+    liquid_crystal
+    logmfd
+    mapping
+    matrixtools
+    maze
+    membranefusion
+    metatomic
+    mpiwrap
+    multicolvar
+    opes
+    pamm
+    pathbias
+    pines
+    piv
+    pycv
+    pytorch
+    refdist
+    replex_biasvalue
+    s2cm
+    sasa
+    secondarystructure
+    setup
+    sizeshape
+    small_vector
+    sprint
+    symfunc
+    thread_mpi
+    tools
+    ttsketch
+    valtools
+    vatom
+    ves
+    volumes
+    wham
+    xdrfile
+    xsprint)
+
+set(plumed_adjmat_sources
+    adjmat/AdjacencyMatrixBase.cpp
+    adjmat/Bridge.cpp
+    adjmat/BridgeMatrix.cpp
+    adjmat/ContactMatrix.cpp
+    adjmat/ContactMatrixShortcut.cpp
+    adjmat/DistanceMatrix.cpp
+    adjmat/HbondMatrix.cpp
+    adjmat/Neighbors.cpp
+    adjmat/TopologyMatrix.cpp
+    adjmat/TorsionsMatrix.cpp)
+
+set(plumed_annfunc_sources annfunc/ANN.cpp)
+
+set(plumed_asmjit_sources
+    asmjit/a64assembler.cpp
+    asmjit/a64builder.cpp
+    asmjit/a64compiler.cpp
+    asmjit/a64emithelper.cpp
+    asmjit/a64formatter.cpp
+    asmjit/a64func.cpp
+    asmjit/a64instapi.cpp
+    asmjit/a64instdb.cpp
+    asmjit/a64operand.cpp
+    asmjit/a64rapass.cpp
+    asmjit/archtraits.cpp
+    asmjit/armformatter.cpp
+    asmjit/assembler.cpp
+    asmjit/builder.cpp
+    asmjit/codeholder.cpp
+    asmjit/codewriter.cpp
+    asmjit/compiler.cpp
+    asmjit/constpool.cpp
+    asmjit/cpuinfo.cpp
+    asmjit/emithelper.cpp
+    asmjit/emitter.cpp
+    asmjit/emitterutils.cpp
+    asmjit/environment.cpp
+    asmjit/errorhandler.cpp
+    asmjit/formatter.cpp
+    asmjit/func.cpp
+    asmjit/funcargscontext.cpp
+    asmjit/globals.cpp
+    asmjit/inst.cpp
+    asmjit/jitallocator.cpp
+    asmjit/jitruntime.cpp
+    asmjit/logger.cpp
+    asmjit/operand.cpp
+    asmjit/osutils.cpp
+    asmjit/ralocal.cpp
+    asmjit/rapass.cpp
+    asmjit/rastack.cpp
+    asmjit/string.cpp
+    asmjit/support.cpp
+    asmjit/target.cpp
+    asmjit/type.cpp
+    asmjit/virtmem.cpp
+    asmjit/x86assembler.cpp
+    asmjit/x86builder.cpp
+    asmjit/x86compiler.cpp
+    asmjit/x86emithelper.cpp
+    asmjit/x86formatter.cpp
+    asmjit/x86func.cpp
+    asmjit/x86instapi.cpp
+    asmjit/x86instdb.cpp
+    asmjit/x86operand.cpp
+    asmjit/x86rapass.cpp
+    asmjit/zone.cpp
+    asmjit/zonehash.cpp
+    asmjit/zonelist.cpp
+    asmjit/zonestack.cpp
+    asmjit/zonetree.cpp
+    asmjit/zonevector.cpp)
+
+set(plumed_bias_sources
+    bias/ABMD.cpp
+    bias/Bias.cpp
+    bias/BiasValue.cpp
+    bias/ExtendedLagrangian.cpp
+    bias/External.cpp
+    bias/MaxEnt.cpp
+    bias/MetaD.cpp
+    bias/MetaDGrid.cpp
+    bias/MetaDHills.cpp
+    bias/MetaDKernel.cpp
+    bias/MetaDRestart.cpp
+    bias/MovingRestraint.cpp
+    bias/PBMetaD.cpp
+    bias/Restraint.cpp
+    bias/RestraintShortcut.cpp
+    bias/ReweightBase.cpp
+    bias/ReweightBias.cpp
+    bias/ReweightMetad.cpp
+    bias/ReweightTemperaturePressure.cpp
+    bias/Walls.cpp
+    bias/WallsScalar.cpp)
+
+set(plumed_blas_sources blas/blas.cpp)
+
+set(plumed_cltools_sources
+    cltools/Benchmark.cpp
+    cltools/CLTool.cpp
+    cltools/CheckpointTool.cpp
+    cltools/Completion.cpp
+    cltools/Driver.cpp
+    cltools/DriverDouble.cpp
+    cltools/DriverFloat.cpp
+    cltools/GenExample.cpp
+    cltools/GenJson.cpp
+    cltools/GenTemplate.cpp
+    cltools/GenVim.cpp
+    cltools/H5Convert.cpp
+    cltools/Info.cpp
+    cltools/Manual.cpp
+    cltools/PdbRenumber.cpp
+    cltools/ShowGraph.cpp
+    cltools/SimpleMD.cpp
+    cltools/SumHills.cpp
+    cltools/SwitchingPlotter.cpp
+    cltools/kT.cpp
+    cltools/pesmd.cpp)
+
+set(plumed_clusters_sources
+    clusters/ClusterDiameter.cpp
+    clusters/ClusterDistribution.cpp
+    clusters/ClusterNatoms.cpp
+    clusters/ClusterProperties.cpp
+    clusters/ClusterWeights.cpp
+    clusters/ClusterWithSurface.cpp
+    clusters/ClusteringBase.cpp
+    clusters/DFSClustering.cpp
+    clusters/OutputCluster.cpp)
+
+set(plumed_colvar_sources
+    colvar/Angle.cpp
+    colvar/Cell.cpp
+    colvar/Colvar.cpp
+    colvar/ColvarInput.cpp
+    colvar/ColvarShortcut.cpp
+    colvar/ContactMap.cpp
+    colvar/Coordination.cpp
+    colvar/CoordinationBase.cpp
+    colvar/DHEnergy.cpp
+    colvar/DRMSD.cpp
+    colvar/DihedralCorrelation.cpp
+    colvar/Dimer.cpp
+    colvar/Dipole.cpp
+    colvar/Distance.cpp
+    colvar/EEFSolv.cpp
+    colvar/ERMSD.cpp
+    colvar/Energy.cpp
+    colvar/ExtraCV.cpp
+    colvar/Fake.cpp
+    colvar/GHBFIX.cpp
+    colvar/Gyration.cpp
+    colvar/GyrationShortcut.cpp
+    colvar/HBonds.cpp
+    colvar/ImageDistance.cpp
+    colvar/LennardJones.cpp
+    colvar/MultiColvarTemplate.cpp
+    colvar/MultiRMSD.cpp
+    colvar/PCARMSD.cpp
+    colvar/PathMSD.cpp
+    colvar/PathMSDBase.cpp
+    colvar/Plane.cpp
+    colvar/Position.cpp
+    colvar/ProjectionOnAxis.cpp
+    colvar/PropertyMap.cpp
+    colvar/Puckering.cpp
+    colvar/RMSD.cpp
+    colvar/RMSDShortcut.cpp
+    colvar/RMSDVector.cpp
+    colvar/ReactiveVoronoi.cpp
+    colvar/ReactiveVoronoiBackend.cpp
+    colvar/SelectMassCharge.cpp
+    colvar/Template.cpp
+    colvar/Torsion.cpp
+    colvar/Volume.cpp)
+
+set(plumed_contour_sources
+    contour/ContourFindingObject.cpp
+    contour/DistanceFromContour.cpp
+    contour/DistanceFromContourBase.cpp
+    contour/DistanceFromSphericalContour.cpp
+    contour/DumpContour.cpp
+    contour/FindContour.cpp
+    contour/FindContourSurface.cpp
+    contour/FindSphericalContour.cpp)
+
+set(plumed_core_sources
+    core/AccelerableShortcut.cpp
+    core/Action.cpp
+    core/ActionAnyorder.cpp
+    core/ActionAtomistic.cpp
+    core/ActionDescriptions.cpp
+    core/ActionForInterface.cpp
+    core/ActionPilot.cpp
+    core/ActionRegister.cpp
+    core/ActionSet.cpp
+    core/ActionSetup.cpp
+    core/ActionShortcut.cpp
+    core/ActionToGetData.cpp
+    core/ActionToPutData.cpp
+    core/ActionWithArguments.cpp
+    core/ActionWithGrid.cpp
+    core/ActionWithMatrix.cpp
+    core/ActionWithValue.cpp
+    core/ActionWithVector.cpp
+    core/ActionWithVirtualAtom.cpp
+    core/CLTool.cpp
+    core/CLToolMain.cpp
+    core/CLToolRegister.cpp
+    core/Checkpointing.cpp
+    core/Colvar.cpp
+    core/DataPassingObject.cpp
+    core/DataPassingTools.cpp
+    core/DomainDecomposition.cpp
+    core/ExchangePatterns.cpp
+    core/FlexibleBin.cpp
+    core/GREX.cpp
+    core/GenericMolInfo.cpp
+    core/GpuDevice.cpp
+    core/Group.cpp
+    core/InputBuilderMetadata.cpp
+    core/ModuleLoader.cpp
+    core/ModuleMap.cpp
+    core/ParallelTaskManager.cpp
+    core/PbcAction.cpp
+    core/PlumedMain.cpp
+    core/PlumedMainInitializer.cpp
+    core/RegisterBase.cpp
+    core/Value.cpp
+    core/WithCmd.cpp)
+
+set(plumed_crystdistrib_sources
+    crystdistrib/BopsShortcut.cpp crystdistrib/DopsShortcut.cpp
+    crystdistrib/Quaternion.cpp crystdistrib/QuaternionBondProductMatrix.cpp
+    crystdistrib/QuaternionProductMatrix.cpp crystdistrib/RopsShortcut.cpp)
+
+set(plumed_dimred_sources
+    dimred/ArrangePoints.cpp
+    dimred/ClassicalMultiDimensionalScaling.cpp
+    dimred/PCA.cpp
+    dimred/ProjectPoints.cpp
+    dimred/SMACOF.cpp
+    dimred/SketchMap.cpp
+    dimred/SketchMapProjection.cpp)
+
+set(plumed_drr_sources drr/DRR.cpp drr/DynamicReferenceRestraining.cpp
+                       drr/colvar_UIestimator.cpp drr/drrtool.cpp)
+
+set(plumed_eds_sources eds/EDS.cpp)
+
+set(plumed_envsim_sources envsim/EnvironmentSimilarity.cpp)
+
+set(plumed_fisst_sources fisst/FISST.cpp fisst/legendre_rule_fast.cpp)
+
+set(plumed_fkeabf_sources fkeabf/ForceKernelABF.cpp)
+
+set(plumed_fourier_sources fourier/FourierTransform.cpp)
+
+set(plumed_function_sources
+    function/Bessel.cpp
+    function/Between.cpp
+    function/Combine.cpp
+    function/Custom.cpp
+    function/Ensemble.cpp
+    function/FuncPathGeneral.cpp
+    function/FuncPathMSD.cpp
+    function/FuncSumHills.cpp
+    function/Function.cpp
+    function/FunctionOfMatrix.cpp
+    function/FunctionOfScalar.cpp
+    function/FunctionOfVector.cpp
+    function/FunctionSetup.cpp
+    function/FunctionShortcut.cpp
+    function/FunctionWithSingleArgument.cpp
+    function/Highest.cpp
+    function/LessThan.cpp
+    function/LocalEnsemble.cpp
+    function/Moments.cpp
+    function/MoreThan.cpp
+    function/Piecewise.cpp
+    function/Product.cpp
+    function/Sort.cpp
+    function/SortWithSingleArgument.cpp
+    function/Stats.cpp
+    function/Sum.cpp)
+
+set(plumed_funnel_sources funnel/FPS.cpp funnel/Funnel.cpp)
+
+set(plumed_gemmi_sources)
+
+set(plumed_generic_sources
+    generic/Accumulate.cpp
+    generic/Average.cpp
+    generic/Collect.cpp
+    generic/Committor.cpp
+    generic/Constant.cpp
+    generic/CreateMask.cpp
+    generic/Debug.cpp
+    generic/DumpAtoms.cpp
+    generic/DumpDerivatives.cpp
+    generic/DumpForces.cpp
+    generic/DumpMassCharge.cpp
+    generic/DumpPDB.cpp
+    generic/DumpProjections.cpp
+    generic/DumpVector.cpp
+    generic/EffectiveEnergyDrift.cpp
+    generic/EndPlumed.cpp
+    generic/FitToTemplate.cpp
+    generic/Flush.cpp
+    generic/GatherReplicas.cpp
+    generic/Include.cpp
+    generic/MassChargeInput.cpp
+    generic/MolInfo.cpp
+    generic/Ones.cpp
+    generic/PDB2Constant.cpp
+    generic/Plumed.cpp
+    generic/Print.cpp
+    generic/PrintNDX.cpp
+    generic/RandomExchanges.cpp
+    generic/Read.cpp
+    generic/ResetCell.cpp
+    generic/Time.cpp
+    generic/UpdateIf.cpp
+    generic/WholeMolecules.cpp
+    generic/WrapAround.cpp)
+
+set(plumed_gpu_cuda_hip_sources
+    gpu_cuda_hip/Coordination.cu gpu_cuda_hip/CudaDevices.cu
+    gpu_cuda_hip/cudaHelpers.cu)
+
+set(plumed_gpu_openacc_sources
+    gpu_openacc/ACCDevice.cpp
+    gpu_openacc/ACCParallelTaskManager.cpp
+    gpu_openacc/ACCProfilingStub.cpp
+    gpu_openacc/Angle.cpp
+    gpu_openacc/Between.cpp
+    gpu_openacc/Combine.cpp
+    gpu_openacc/ContactMatrix.cpp
+    gpu_openacc/DihedralCorrelation.cpp
+    gpu_openacc/Dipole.cpp
+    gpu_openacc/Distance.cpp
+    gpu_openacc/Fccubic.cpp
+    gpu_openacc/HbondMatrix.cpp
+    gpu_openacc/KDE.cpp
+    gpu_openacc/LessThan.cpp
+    gpu_openacc/MatrixTimesMatrix.cpp
+    gpu_openacc/MatrixTimesVectorBase.cpp
+    gpu_openacc/MoreThan.cpp
+    gpu_openacc/NeighborSums.cpp
+    gpu_openacc/OpenACCDebye.cpp
+    gpu_openacc/Plane.cpp
+    gpu_openacc/Position.cpp
+    gpu_openacc/SecondaryStructureCount.cpp
+    gpu_openacc/SecondaryStructureDRMSD.cpp
+    gpu_openacc/SphericalHarmonic.cpp
+    gpu_openacc/Torsion.cpp
+    gpu_openacc/VolumeAround.cpp
+    gpu_openacc/VolumeInCylinder.cpp
+    gpu_openacc/VolumeInSphere.cpp)
+
+set(plumed_gpu_voronoi_sources gpu_voronoi/ReactiveVoronoiCuda.cu)
+
+set(plumed_gridtools_sources
+    gridtools/ConvertToFES.cpp
+    gridtools/DumpGrid.cpp
+    gridtools/EvaluateFunctionOnGrid.cpp
+    gridtools/EvaluateGridFunction.cpp
+    gridtools/FindGridOptimum.cpp
+    gridtools/FunctionOfGrid.cpp
+    gridtools/GetGridVolumeElement.cpp
+    gridtools/Gradient.cpp
+    gridtools/GridSearch.cpp
+    gridtools/Histogram.cpp
+    gridtools/IntegrateGrid.cpp
+    gridtools/InterpolateGrid.cpp
+    gridtools/Interpolator.cpp
+    gridtools/KDE.cpp
+    gridtools/KDEGridTools.cpp
+    gridtools/KLEntropy.cpp
+    gridtools/Marginal.cpp
+    gridtools/MultiColvarDensity.cpp
+    gridtools/PairEntropy.cpp
+    gridtools/RDF.cpp
+    gridtools/ReadGridInSetup.cpp
+    gridtools/SphericalKDEGridTools.cpp
+    gridtools/SumOfKernels.cpp)
+
+set(plumed_isdb_sources
+    isdb/CS2Backbone.cpp
+    isdb/Caliber.cpp
+    isdb/EMMI.cpp
+    isdb/FretEfficiency.cpp
+    isdb/Jcoupling.cpp
+    isdb/LCPO.cpp
+    isdb/Metainference.cpp
+    isdb/MetainferenceBase.cpp
+    isdb/MetainferenceCore.cpp
+    isdb/NOE.cpp
+    isdb/OnebeadMapping.cpp
+    isdb/PRE.cpp
+    isdb/RDC.cpp
+    isdb/Rescale.cpp
+    isdb/SAXS.cpp
+    isdb/SAXSDebyeBackend.cpp
+    isdb/SAXSMartini.cpp
+    isdb/SAXSOnebead.cpp
+    isdb/Select.cpp
+    isdb/Selector.cpp
+    isdb/Shadow.cpp
+    isdb/bAIes.cpp)
+
+set(plumed_isdb-pytorch_sources isdb-pytorch/EMMIVox.cpp)
+
+set(plumed_kenref_sources kenref/KEnRefBias.cpp kenref/KEnRefBiasSetup.cpp)
+
+set(plumed_landmarks_sources
+    landmarks/CollectFrames.cpp landmarks/FarthestPointSampling.cpp
+    landmarks/LandmarkSelection.cpp landmarks/LogSumExp.cpp)
+
+set(plumed_lapack_sources lapack/lapack.cpp)
+
+set(plumed_lepton_sources
+    lepton/CompiledExpression.cpp lepton/ExpressionProgram.cpp
+    lepton/ExpressionTreeNode.cpp lepton/Operation.cpp
+    lepton/ParsedExpression.cpp lepton/Parser.cpp)
+
+set(plumed_liquid_crystal_sources liquid_crystal/FerroNematicOrder.cpp
+                                  liquid_crystal/NematicOrder.cpp)
+
+set(plumed_logmfd_sources logmfd/LogMFD.cpp)
+
+set(plumed_mapping_sources
+    mapping/AdaptivePath.cpp
+    mapping/GeometricPath.cpp
+    mapping/GeometricPathShortcut.cpp
+    mapping/PCAVars.cpp
+    mapping/Path.cpp
+    mapping/PathDisplacements.cpp
+    mapping/PathProjectionCalculator.cpp
+    mapping/PathReparameterization.cpp
+    mapping/PathTools.cpp)
+
+set(plumed_matrixtools_sources
+    matrixtools/CovarianceMatrix.cpp
+    matrixtools/Determinent.cpp
+    matrixtools/DiagonalizeMatrix.cpp
+    matrixtools/InvertMatrix.cpp
+    matrixtools/MatrixDissimilarities.cpp
+    matrixtools/MatrixOperationBase.cpp
+    matrixtools/MatrixProduct.cpp
+    matrixtools/MatrixTimesMatrix.cpp
+    matrixtools/MatrixTimesVector.cpp
+    matrixtools/MatrixTimesVectorBase.cpp
+    matrixtools/OuterProduct.cpp
+    matrixtools/TransposeMatrix.cpp
+    matrixtools/Voronoi.cpp)
+
+set(plumed_maze_sources
+    maze/Core.cpp
+    maze/Loss.cpp
+    maze/Member.cpp
+    maze/Memetic.cpp
+    maze/Optimizer.cpp
+    maze/Optimizer_Bias.cpp
+    maze/Random_Acceleration_MD.cpp
+    maze/Random_Walk.cpp
+    maze/Rnd.cpp
+    maze/Simulated_Annealing.cpp
+    maze/Steered_MD.cpp
+    maze/Tools.cpp)
+
+set(plumed_membranefusion_sources
+    membranefusion/FusionPoreExpansionP.cpp
+    membranefusion/FusionPoreNucleationP.cpp membranefusion/MemFusionP.cpp)
+
+set(plumed_metatomic_sources metatomic/metatomic.cpp metatomic/vesin.cpp)
+
+set(plumed_mpiwrap_sources
+    mpiwrap/fallbacks.cpp mpiwrap/launcher.cpp mpiwrap/loader.cpp
+    mpiwrap/mpiwrap.cpp mpiwrap/tmpi.cpp)
+
+set(plumed_multicolvar_sources
+    multicolvar/AlphaBeta.cpp
+    multicolvar/Angles.cpp
+    multicolvar/CoordAngles.cpp
+    multicolvar/Dihcor.cpp
+    multicolvar/Distances.cpp
+    multicolvar/DumpMultiColvar.cpp
+    multicolvar/InPlaneDistances.cpp
+    multicolvar/MFilterLess.cpp
+    multicolvar/MFilterMore.cpp
+    multicolvar/MultiColvarShortcuts.cpp
+    multicolvar/Planes.cpp
+    multicolvar/Torsions.cpp
+    multicolvar/UWalls.cpp
+    multicolvar/XAngle.cpp
+    multicolvar/XYTorsions.cpp)
+
+set(plumed_opes_sources
+    opes/ECVcustom.cpp
+    opes/ECVlinear.cpp
+    opes/ECVmultiThermal.cpp
+    opes/ECVmultiThermalBaric.cpp
+    opes/ECVumbrellasFile.cpp
+    opes/ECVumbrellasLine.cpp
+    opes/ExpansionCVs.cpp
+    opes/OPESexpanded.cpp
+    opes/OPESmetad.cpp)
+
+set(plumed_pamm_sources pamm/HBPammMatrix.cpp pamm/PAMM.cpp)
+
+set(plumed_pathbias_sources
+    pathbias/ConditionalPath.cpp pathbias/PathLogMeanExp.cpp
+    pathbias/ProbabilityMix.cpp)
+
+set(plumed_pines_sources pines/PINES.cpp)
+
+set(plumed_piv_sources piv/PIV.cpp)
+
+set(plumed_pycv_sources
+    pycv/ActionWithPython.cpp pycv/PlumedPythonEmbeddedModule.cpp
+    pycv/PythonCVInterface.cpp pycv/PythonFunction.cpp)
+
+set(plumed_pytorch_sources pytorch/PytorchModel.cpp)
+
+set(plumed_refdist_sources
+    refdist/Difference.cpp
+    refdist/Displacement.cpp
+    refdist/EuclideanDistance.cpp
+    refdist/Kernel.cpp
+    refdist/MahalanobisDistance.cpp
+    refdist/MatrixProductDiagonal.cpp
+    refdist/NormalizedEuclideanDistance.cpp)
+
+set(plumed_replex_biasvalue_sources replex_biasvalue/ReplexBiasValue.cpp)
+
+set(plumed_s2cm_sources s2cm/S2ContactModel.cpp)
+
+set(plumed_sasa_sources sasa/Sasa.cpp sasa/sasa_HASEL.cpp sasa/sasa_LCPO.cpp)
+
+set(plumed_secondarystructure_sources
+    secondarystructure/AlphaRMSD.cpp
+    secondarystructure/AntibetaRMSD.cpp
+    secondarystructure/ParabetaRMSD.cpp
+    secondarystructure/SecondaryStructureBase.cpp
+    secondarystructure/SecondaryStructureCount.cpp
+    secondarystructure/SecondaryStructureDRMSD.cpp
+    secondarystructure/SecondaryStructureRMSD.cpp)
+
+set(plumed_setup_sources setup/Checkpoint.cpp setup/Load.cpp setup/Restart.cpp
+                         setup/Units.cpp)
+
+set(plumed_sizeshape_sources sizeshape/mahadist.cpp sizeshape/pos_proj.cpp)
+
+set(plumed_small_vector_sources small_vector/small_vector.cpp)
+
+set(plumed_sprint_sources sprint/Sprint.cpp)
+
+set(plumed_symfunc_sources
+    symfunc/AngularTetra.cpp
+    symfunc/AtomicSMAC.cpp
+    symfunc/CoordShellVectorFunction.cpp
+    symfunc/CoordinationNumbers.cpp
+    symfunc/CylindricalHarmonic.cpp
+    symfunc/Fccubic.cpp
+    symfunc/HexaticParameter.cpp
+    symfunc/LocalAverage.cpp
+    symfunc/LocalCrystalinity.cpp
+    symfunc/LocalSteinhardt.cpp
+    symfunc/NeighborSums.cpp
+    symfunc/RadialTetra.cpp
+    symfunc/SMAC.cpp
+    symfunc/SphericalHarmonic.cpp
+    symfunc/Steinhardt.cpp
+    symfunc/ThreeBodyGFunctions.cpp)
+
+set(plumed_thread_mpi_sources
+    thread_mpi/alltoall.cpp
+    thread_mpi/atomic.cpp
+    thread_mpi/barrier.cpp
+    thread_mpi/bcast.cpp
+    thread_mpi/collective.cpp
+    thread_mpi/comm.cpp
+    thread_mpi/errhandler.cpp
+    thread_mpi/event.cpp
+    thread_mpi/gather.cpp
+    thread_mpi/group.cpp
+    thread_mpi/list.cpp
+    thread_mpi/lock.cpp
+    thread_mpi/numa_malloc.cpp
+    thread_mpi/once.cpp
+    thread_mpi/p2p_buffer.cpp
+    thread_mpi/p2p_protocol.cpp
+    thread_mpi/p2p_send_recv.cpp
+    thread_mpi/p2p_wait.cpp
+    thread_mpi/profile.cpp
+    thread_mpi/pthreads.cpp
+    thread_mpi/reduce.cpp
+    thread_mpi/reduce_fast.cpp
+    thread_mpi/scan.cpp
+    thread_mpi/scatter.cpp
+    thread_mpi/tmpi_init.cpp
+    thread_mpi/tmpi_malloc.cpp
+    thread_mpi/topology.cpp
+    thread_mpi/type.cpp
+    thread_mpi/winthreads.cpp)
+
+set(plumed_tools_sources
+    tools/Angle.cpp
+    tools/AtomDistribution.cpp
+    tools/AtomDistributionFiles.cpp
+    tools/AtomNumber.cpp
+    tools/BiasRepresentation.cpp
+    tools/BitmaskEnum.cpp
+    tools/Brent1DRootSearch.cpp
+    tools/CheckInRange.cpp
+    tools/Checkpoint.cpp
+    tools/Citations.cpp
+    tools/ColvarOutput.cpp
+    tools/Communicator.cpp
+    tools/ConjugateGradient.cpp
+    tools/DLLoader.cpp
+    tools/ERMSD.cpp
+    tools/Exception.cpp
+    tools/FileBase.cpp
+    tools/FileTools.cpp
+    tools/ForwardDecl.cpp
+    tools/Grid.cpp
+    tools/GridCoordinatesObject.cpp
+    tools/GridExtension.cpp
+    tools/GridFile.cpp
+    tools/GridLattice.cpp
+    tools/GromacsTopology.cpp
+    tools/H5Table.cpp
+    tools/HistogramBead.cpp
+    tools/IFile.cpp
+    tools/KernelFunctions.cpp
+    tools/Keywords.cpp
+    tools/LatticeReduction.cpp
+    tools/LeptonCall.cpp
+    tools/LinkCells.cpp
+    tools/LinkCellsView.cpp
+    tools/Log.cpp
+    tools/LoopUnroller.cpp
+    tools/Matrix.cpp
+    tools/MatrixSquareBracketsAccess.cpp
+    tools/MergeVectorTools.cpp
+    tools/Minimise1DBrent.cpp
+    tools/MinimiseBase.cpp
+    tools/MolDataClass.cpp
+    tools/NeighborList.cpp
+    tools/NeighborListSkin.cpp
+    tools/OFile.cpp
+    tools/OpenACC.cpp
+    tools/OpenMP.cpp
+    tools/PDB.cpp
+    tools/PDBCif.cpp
+    tools/PDBTpr.cpp
+    tools/Pbc.cpp
+    tools/PlumedHandle.cpp
+    tools/RMSD.cpp
+    tools/Random.cpp
+    tools/RootFindingBase.cpp
+    tools/Stopwatch.cpp
+    tools/Subprocess.cpp
+    tools/SwitchingFunction.cpp
+    tools/Tensor.cpp
+    tools/Threefry.cpp
+    tools/TokenizedLine.cpp
+    tools/Tools.cpp
+    tools/Torsion.cpp
+    tools/TrajectoryParser.cpp
+    tools/Tree.cpp
+    tools/TypeUtils.cpp
+    tools/TypesafePtr.cpp
+    tools/Units.cpp
+    tools/Vector.cpp
+    tools/View.cpp
+    tools/View2D.cpp
+    tools/h36.cpp)
+
+set(plumed_ttsketch_sources ttsketch/BasisFunc.cpp ttsketch/TTHelper.cpp
+                            ttsketch/TTMetaD.cpp)
+
+set(plumed_valtools_sources
+    valtools/Concatenate.cpp valtools/Flatten.cpp valtools/SelectComponents.cpp
+    valtools/SelectWithMask.cpp valtools/VStack.cpp)
+
+set(plumed_vatom_sources
+    vatom/ActionWithVirtualAtom.cpp vatom/ArgsToVatom.cpp vatom/Center.cpp
+    vatom/CenterShortcut.cpp vatom/FixedAtom.cpp vatom/Ghost.cpp)
+
+set(plumed_ves_sources
+    ves/BF_Chebyshev.cpp
+    ves/BF_Combined.cpp
+    ves/BF_Cosine.cpp
+    ves/BF_CubicBsplines.cpp
+    ves/BF_Custom.cpp
+    ves/BF_Fourier.cpp
+    ves/BF_Gaussians.cpp
+    ves/BF_Legendre.cpp
+    ves/BF_Powers.cpp
+    ves/BF_Sine.cpp
+    ves/BF_Wavelets.cpp
+    ves/BasisFunctions.cpp
+    ves/CoeffsBase.cpp
+    ves/CoeffsMatrix.cpp
+    ves/CoeffsVector.cpp
+    ves/FermiSwitchingFunction.cpp
+    ves/GridIntegrationWeights.cpp
+    ves/GridLinearInterpolation.cpp
+    ves/GridProjWeights.cpp
+    ves/LinearBasisSetExpansion.cpp
+    ves/MD_LinearExpansionPES.cpp
+    ves/Opt_Adam.cpp
+    ves/Opt_BachAveragedSGD.cpp
+    ves/Opt_Dummy.cpp
+    ves/Opt_RobbinsMonroSGD.cpp
+    ves/Optimizer.cpp
+    ves/OutputBasisFunctions.cpp
+    ves/OutputFesBias.cpp
+    ves/OutputTargetDistribution.cpp
+    ves/TD_Chi.cpp
+    ves/TD_ChiSquared.cpp
+    ves/TD_Custom.cpp
+    ves/TD_Exponential.cpp
+    ves/TD_ExponentiallyModifiedGaussian.cpp
+    ves/TD_Gaussian.cpp
+    ves/TD_GeneralizedExtremeValue.cpp
+    ves/TD_GeneralizedNormal.cpp
+    ves/TD_Grid.cpp
+    ves/TD_LinearCombination.cpp
+    ves/TD_Multicanonical.cpp
+    ves/TD_MultithermalMultibaric.cpp
+    ves/TD_ProductCombination.cpp
+    ves/TD_ProductDistribution.cpp
+    ves/TD_Uniform.cpp
+    ves/TD_VonMises.cpp
+    ves/TD_WellTempered.cpp
+    ves/TargetDistModifer.cpp
+    ves/TargetDistribution.cpp
+    ves/VesBias.cpp
+    ves/VesDeltaF.cpp
+    ves/VesLinearExpansion.cpp
+    ves/VesTools.cpp
+    ves/WaveletCoeffs.cpp
+    ves/WaveletGrid.cpp)
+
+set(plumed_volumes_sources
+    volumes/ActionVolume.cpp
+    volumes/Density.cpp
+    volumes/VolumeAround.cpp
+    volumes/VolumeBetweenContours.cpp
+    volumes/VolumeCavity.cpp
+    volumes/VolumeInCylinder.cpp
+    volumes/VolumeInSphere.cpp
+    volumes/VolumeShortcut.cpp
+    volumes/VolumeTetrapore.cpp)
+
+set(plumed_wham_sources wham/Wham.cpp wham/WhamHistogram.cpp
+                        wham/WhamWeights.cpp)
+
+set(plumed_xdrfile_sources xdrfile/xdrfile.cpp xdrfile/xdrfile_trr.cpp
+                           xdrfile/xdrfile_xtc.cpp)
+
+set(plumed_xsprint_sources xsprint/Xsprint.cpp)
+
+set(plumed_headers
+    adjmat/AdjacencyMatrixBase.h
+    adjmat/ContactMatrix.h
+    adjmat/ContactMatrixShortcut.h
+    adjmat/HbondMatrix.h
+    asmjit/a64.h
+    asmjit/a64archtraits_p.h
+    asmjit/a64assembler.h
+    asmjit/a64builder.h
+    asmjit/a64compiler.h
+    asmjit/a64emithelper_p.h
+    asmjit/a64emitter.h
+    asmjit/a64formatter_p.h
+    asmjit/a64func_p.h
+    asmjit/a64globals.h
+    asmjit/a64instapi_p.h
+    asmjit/a64instdb.h
+    asmjit/a64instdb_p.h
+    asmjit/a64operand.h
+    asmjit/a64rapass_p.h
+    asmjit/a64utils.h
+    asmjit/api-build_p.h
+    asmjit/api-config.h
+    asmjit/archcommons.h
+    asmjit/archtraits.h
+    asmjit/arm.h
+    asmjit/armformatter_p.h
+    asmjit/armglobals.h
+    asmjit/armoperand.h
+    asmjit/asmjit-scope-begin.h
+    asmjit/asmjit-scope-end.h
+    asmjit/asmjit.h
+    asmjit/assembler.h
+    asmjit/builder.h
+    asmjit/codebuffer.h
+    asmjit/codeholder.h
+    asmjit/codewriter_p.h
+    asmjit/compiler.h
+    asmjit/compilerdefs.h
+    asmjit/constpool.h
+    asmjit/core.h
+    asmjit/cpuinfo.h
+    asmjit/emithelper_p.h
+    asmjit/emitter.h
+    asmjit/emitterutils_p.h
+    asmjit/environment.h
+    asmjit/errorhandler.h
+    asmjit/formatter.h
+    asmjit/formatter_p.h
+    asmjit/func.h
+    asmjit/funcargscontext_p.h
+    asmjit/globals.h
+    asmjit/inst.h
+    asmjit/jitallocator.h
+    asmjit/jitruntime.h
+    asmjit/logger.h
+    asmjit/misc_p.h
+    asmjit/moved_string.h
+    asmjit/operand.h
+    asmjit/osutils.h
+    asmjit/osutils_p.h
+    asmjit/raassignment_p.h
+    asmjit/rabuilders_p.h
+    asmjit/radefs_p.h
+    asmjit/ralocal_p.h
+    asmjit/rapass_p.h
+    asmjit/rastack_p.h
+    asmjit/support.h
+    asmjit/target.h
+    asmjit/type.h
+    asmjit/virtmem.h
+    asmjit/x86.h
+    asmjit/x86archtraits_p.h
+    asmjit/x86assembler.h
+    asmjit/x86builder.h
+    asmjit/x86compiler.h
+    asmjit/x86emithelper_p.h
+    asmjit/x86emitter.h
+    asmjit/x86formatter_p.h
+    asmjit/x86func_p.h
+    asmjit/x86globals.h
+    asmjit/x86instapi_p.h
+    asmjit/x86instdb.h
+    asmjit/x86instdb_p.h
+    asmjit/x86opcode_p.h
+    asmjit/x86operand.h
+    asmjit/x86rapass_p.h
+    asmjit/zone.h
+    asmjit/zonehash.h
+    asmjit/zonelist.h
+    asmjit/zonestack.h
+    asmjit/zonestring.h
+    asmjit/zonetree.h
+    asmjit/zonevector.h
+    bias/Bias.h
+    bias/MetaDGrid.h
+    bias/MetaDHills.h
+    bias/MetaDKernel.h
+    bias/MetaDRestart.h
+    bias/ReweightBase.h
+    blas/blas.h
+    blas/def_external.h
+    blas/def_internal.h
+    blas/real.h
+    cltools/CLTool.h
+    clusters/ClusteringBase.h
+    colvar/Angle.h
+    colvar/Colvar.h
+    colvar/ColvarInput.h
+    colvar/ColvarShortcut.h
+    colvar/CoordinationBase.h
+    colvar/DihedralCorrelation.h
+    colvar/Dipole.h
+    colvar/Distance.h
+    colvar/Gyration.h
+    colvar/MultiColvarTemplate.h
+    colvar/PathMSDBase.h
+    colvar/Plane.h
+    colvar/Position.h
+    colvar/RMSDVector.h
+    colvar/ReactiveVoronoiBackend.h
+    colvar/Torsion.h
+    config/Config.h
+    contour/ContourFindingObject.h
+    contour/DistanceFromContourBase.h
+    contour/FindContour.h
+    core/AccelerableShortcut.h
+    core/Action.h
+    core/ActionAnyorder.h
+    core/ActionAtomistic.h
+    core/ActionDescriptions.h
+    core/ActionForInterface.h
+    core/ActionPilot.h
+    core/ActionRegister.h
+    core/ActionSet.h
+    core/ActionSetup.h
+    core/ActionShortcut.h
+    core/ActionToGetData.h
+    core/ActionToPutData.h
+    core/ActionWithArguments.h
+    core/ActionWithGrid.h
+    core/ActionWithMatrix.h
+    core/ActionWithValue.h
+    core/ActionWithVector.h
+    core/ActionWithVirtualAtom.h
+    core/CLTool.h
+    core/CLToolMain.h
+    core/CLToolRegister.h
+    core/Checkpointing.h
+    core/Colvar.h
+    core/DataPassingObject.h
+    core/DataPassingTools.h
+    core/DomainDecomposition.h
+    core/ExchangePatterns.h
+    core/FlexibleBin.h
+    core/GREX.h
+    core/GenericMolInfo.h
+    core/GpuDevice.h
+    core/Group.h
+    core/InputBuilderMetadata.h
+    core/ModuleLoader.h
+    core/ModuleMap.h
+    core/ParallelTaskManager.h
+    core/PbcAction.h
+    core/PlumedMain.h
+    core/PlumedMainInitializer.h
+    core/RegisterBase.h
+    core/Value.h
+    core/WithCmd.h
+    dimred/SMACOF.h
+    drr/DRR.h
+    drr/colvar_UIestimator.h
+    fisst/legendre_rule_fast.h
+    function/Between.h
+    function/Combine.h
+    function/Custom.h
+    function/Function.h
+    function/FunctionOfMatrix.h
+    function/FunctionOfScalar.h
+    function/FunctionOfVector.h
+    function/FunctionSetup.h
+    function/FunctionShortcut.h
+    function/FunctionWithSingleArgument.h
+    function/LessThan.h
+    function/MoreThan.h
+    gemmi/cif.h
+    gemmi/include/gemmi/atox.hpp
+    gemmi/include/gemmi/cif.hpp
+    gemmi/include/gemmi/cifdoc.hpp
+    gemmi/include/gemmi/fail.hpp
+    gemmi/include/gemmi/fileutil.hpp
+    gemmi/include/gemmi/iterator.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/analysis/counted.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/analysis/generic.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/analysis/grammar_info.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/analysis/rule_info.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/analysis/rule_type.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/apply_mode.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/argv_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/ascii.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/buffer_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/change_action.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/change_action_and_state.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/change_action_and_states.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/change_control.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/change_state.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/change_states.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/config.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/cstream_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/disable_action.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/discard_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/discard_input_on_failure.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/discard_input_on_success.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/enable_action.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/eol.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/eol_pair.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/file_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/input_error.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/action.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/action_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/alnum.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/alpha.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/always_false.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/any.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/apply.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/apply0.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/apply0_single.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/apply_single.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/at.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/bof.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/bol.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/bump.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/bump_help.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/bytes.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/control.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/cr_crlf_eol.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/cr_eol.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/crlf_eol.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/cstream_reader.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/demangle.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/demangle_cxxabi.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/demangle_nop.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/demangle_sanitise.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/disable.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/discard.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/dusel_mode.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/duseltronik.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/enable.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/endian.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/endian_gcc.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/endian_win.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/eof.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/eol.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/eolf.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/file_mapper_posix.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/file_opener.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/file_reader.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/has_apply.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/has_apply0.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/has_match.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/identifier.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/if_apply.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/if_missing.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/if_must.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/if_must_else.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/if_then_else.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/input_pair.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/integer_sequence.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/istream_reader.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/istring.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/iterator.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/lf_crlf_eol.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/lf_eol.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/list.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/list_must.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/list_tail.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/list_tail_pad.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/marker.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/must.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/not_at.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/one.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/opt.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/pad.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/pad_opt.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/peek_char.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/peek_mask_uint.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/peek_mask_uint8.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/peek_uint.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/peek_uint8.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/peek_utf16.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/peek_utf32.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/peek_utf8.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/pegtl_string.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/plus.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/raise.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/range.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/ranges.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/read_uint.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/rematch.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/rep.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/rep_min.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/rep_min_max.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/rep_opt.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/require.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/result_on_found.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/rules.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/seq.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/skip_control.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/sor.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/star.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/star_must.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/state.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/string.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/trivial.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/try_catch_type.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/internal/until.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/istream_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/match.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/memory_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/mmap_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/normal.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/nothing.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/parse.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/parse_error.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/position.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/read_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/require_apply.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/require_apply0.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/rewind_mode.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/rules.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/string_input.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/tracking_mode.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/uint16.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/uint32.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/uint64.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/uint8.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/utf16.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/utf32.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/utf8.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl/version.hpp
+    gemmi/include/gemmi/third_party/tao/pegtl.hpp
+    gemmi/include/gemmi/utf.hpp
+    gemmi/include/gemmi/util.hpp
+    gemmi/include/gemmi/version.hpp
+    gpu_cuda_hip/Coordination.cuh
+    gpu_cuda_hip/cudaHelpers.cuh
+    gpu_cuda_hip/cuda_to_hip.cuh
+    gpu_openacc/ACCDevice.h
+    gpu_openacc/ACCParallelTaskManager.h
+    gridtools/EvaluateGridFunction.h
+    gridtools/FunctionOfGrid.h
+    gridtools/GridSearch.h
+    gridtools/Histogram.h
+    gridtools/Interpolator.h
+    gridtools/KDE.h
+    gridtools/KDEGridTools.h
+    gridtools/RDF.h
+    gridtools/SphericalKDEGridTools.h
+    gridtools/SumOfKernels.h
+    isdb/LCPO.h
+    isdb/MetainferenceBase.h
+    isdb/MetainferenceCore.h
+    isdb/OnebeadMapping.h
+    isdb/SAXS.h
+    isdb/SAXSDebyeBackend.h
+    lapack/def_external.h
+    lapack/def_internal.h
+    lapack/lapack.h
+    lapack/lapack_limits.h
+    lapack/real.h
+    lepton/CompiledExpression.h
+    lepton/CustomFunction.h
+    lepton/Exception.h
+    lepton/ExpressionProgram.h
+    lepton/ExpressionTreeNode.h
+    lepton/Lepton.h
+    lepton/MSVC_erfc.h
+    lepton/Operation.h
+    lepton/ParsedExpression.h
+    lepton/Parser.h
+    lepton/windowsIncludes.h
+    mapping/Path.h
+    mapping/PathProjectionCalculator.h
+    matrixtools/MatrixDissimilarities.h
+    matrixtools/MatrixOperationBase.h
+    matrixtools/MatrixProduct.h
+    matrixtools/MatrixTimesMatrix.h
+    matrixtools/MatrixTimesVectorBase.h
+    matrixtools/OuterProduct.h
+    maze/Core.h
+    maze/Loss.h
+    maze/Member.h
+    maze/Memetic.h
+    maze/Optimizer.h
+    maze/Rnd.h
+    maze/Tools.h
+    metatomic/vesin.h
+    mpiwrap/internal.h
+    mpiwrap/mpi-functions.h
+    mpiwrap/mpi-types.h
+    mpiwrap/mpi.h
+    mpiwrap/mpiwrap.h
+    mpiwrap/types.h
+    multicolvar/MultiColvarShortcuts.h
+    opes/ExpansionCVs.h
+    pycv/ActionWithPython.h
+    pycv/PythonCVInterface.h
+    pycv/PythonFunction.h
+    sasa/Sasa.h
+    secondarystructure/SecondaryStructureBase.h
+    secondarystructure/SecondaryStructureCount.h
+    secondarystructure/SecondaryStructureDRMSD.h
+    secondarystructure/SecondaryStructureRMSD.h
+    setup/ActionSetup.h
+    small_vector/small_vector.h
+    symfunc/CoordinationNumbers.h
+    symfunc/Fccubic.h
+    symfunc/NeighborSums.h
+    symfunc/SphericalHarmonic.h
+    thread_mpi/atomic.h
+    thread_mpi/barrier.h
+    thread_mpi/cce.h
+    thread_mpi/cce_intrinsics.h
+    thread_mpi/cce_spinlock.h
+    thread_mpi/cycles.h
+    thread_mpi/derived.h
+    thread_mpi/event.h
+    thread_mpi/fujitsu_sparc64.h
+    thread_mpi/gcc.h
+    thread_mpi/gcc_ia64.h
+    thread_mpi/gcc_intrinsics.h
+    thread_mpi/gcc_ppc.h
+    thread_mpi/gcc_spinlock.h
+    thread_mpi/gcc_x86.h
+    thread_mpi/hwinfo.h
+    thread_mpi/impl.h
+    thread_mpi/list.h
+    thread_mpi/lock.h
+    thread_mpi/mpi_bindings.h
+    thread_mpi/msvc.h
+    thread_mpi/numa_malloc.h
+    thread_mpi/p2p.h
+    thread_mpi/profile.h
+    thread_mpi/pthreads.h
+    thread_mpi/pthreads_lifetime.h
+    thread_mpi/settings.h
+    thread_mpi/suncc-sparc.h
+    thread_mpi/thread_mpi.h
+    thread_mpi/thread_mpi_collective.h
+    thread_mpi/thread_mpi_internal_collective.h
+    thread_mpi/thread_mpi_tmpi.h
+    thread_mpi/threads.h
+    thread_mpi/tmpi.h
+    thread_mpi/tmpi_ops.h
+    thread_mpi/unused.h
+    thread_mpi/visibility.h
+    thread_mpi/wait.h
+    thread_mpi/winthreads.h
+    thread_mpi/xlc_ppc.h
+    tools/Angle.h
+    tools/AtomDistribution.h
+    tools/AtomDistributionFiles.h
+    tools/AtomNumber.h
+    tools/BiasRepresentation.h
+    tools/BitmaskEnum.h
+    tools/Brent1DRootSearch.h
+    tools/CheckInRange.h
+    tools/Checkpoint.h
+    tools/CitationMap.inc
+    tools/Citations.h
+    tools/ColvarOutput.h
+    tools/Communicator.h
+    tools/ConjugateGradient.h
+    tools/DLLoader.h
+    tools/ERMSD.h
+    tools/Exception.h
+    tools/File.h
+    tools/FileBase.h
+    tools/FileTools.h
+    tools/ForwardDecl.h
+    tools/Grid.h
+    tools/GridCoordinatesObject.h
+    tools/GridExtension.h
+    tools/GridFile.h
+    tools/GridLattice.h
+    tools/GromacsTopology.h
+    tools/H5Table.h
+    tools/HistogramBead.h
+    tools/IFile.h
+    tools/KernelFunctions.h
+    tools/Keywords.h
+    tools/LatticeReduction.h
+    tools/LeptonCall.h
+    tools/LinkCells.h
+    tools/LinkCellsView.h
+    tools/Log.h
+    tools/LoopUnroller.h
+    tools/Matrix.h
+    tools/MatrixSquareBracketsAccess.h
+    tools/MergeVectorTools.h
+    tools/Minimise1DBrent.h
+    tools/MinimiseBase.h
+    tools/MolDataClass.h
+    tools/NeighborList.h
+    tools/NeighborListSkin.h
+    tools/OFile.h
+    tools/OpenACC.h
+    tools/OpenMP.h
+    tools/PDB.h
+    tools/Pbc.h
+    tools/PlumedHandle.h
+    tools/RMSD.h
+    tools/Random.h
+    tools/RootFindingBase.h
+    tools/Stopwatch.h
+    tools/Subprocess.h
+    tools/SwitchingFunction.h
+    tools/Tensor.h
+    tools/ThreadContext.h
+    tools/Threefry.h
+    tools/TokenizedLine.h
+    tools/Tools.h
+    tools/Torsion.h
+    tools/TrajectoryParser.h
+    tools/Tree.h
+    tools/TypeUtils.h
+    tools/TypesafePtr.h
+    tools/Units.h
+    tools/Vector.h
+    tools/View.h
+    tools/View2D.h
+    tools/h36.h
+    ttsketch/BasisFunc.h
+    ttsketch/TTHelper.h
+    vatom/ActionWithVirtualAtom.h
+    ves/BasisFunctions.h
+    ves/CoeffsBase.h
+    ves/CoeffsMatrix.h
+    ves/CoeffsVector.h
+    ves/FermiSwitchingFunction.h
+    ves/GridIntegrationWeights.h
+    ves/GridLinearInterpolation.h
+    ves/GridProjWeights.h
+    ves/LinearBasisSetExpansion.h
+    ves/Optimizer.h
+    ves/TargetDistModifer.h
+    ves/TargetDistribution.h
+    ves/VesBias.h
+    ves/VesTools.h
+    ves/WaveletGrid.h
+    volumes/ActionVolume.h
+    volumes/VolumeAround.h
+    volumes/VolumeInCylinder.h
+    volumes/VolumeInSphere.h
+    volumes/VolumeShortcut.h
+    wrapper/Plumed.h
+    xdrfile/xdrfile.h
+    xdrfile/xdrfile_trr.h
+    xdrfile/xdrfile_xtc.h)

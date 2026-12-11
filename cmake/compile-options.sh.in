@@ -1,0 +1,9 @@
+# Compiler settings used by plumed mklib and mkmpi.
+mklib_cxx=@plumed_shell_compiler@
+compile="$mklib_cxx "'-c -I"$PLUMED_INCLUDEDIR/plumed" @plumed_shell_flags@ @plumed_cppflags@'
+link_shared="$mklib_cxx "'@plumed_shared_flag@ @plumed_link_flags@'
+soext='@SOEXT@'
+link_libs_installed='@plumed_mklib_libraries@'
+link_libs_uninstalled="$link_libs_installed"
+mpi_provider_compile_flags='-fPIC'
+mpi_provider_link_flags='@plumed_shared_flag@'
