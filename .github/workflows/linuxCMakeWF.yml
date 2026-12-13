@@ -1,0 +1,191 @@
+name: Linux CMake
+
+on:
+  workflow_call:
+
+env:
+  PLUMED_STACK_TRACE: "yes"
+  PLUMED_NUM_THREADS: 2
+  OMP_NUM_THREADS: 2
+  OPENBLAS_NUM_THREADS: 1
+  PLUMED_LONG_TESTS: ${{ (github.event_name == 'schedule' || github.event.inputs.long_tests == 'true') && 'yes' || 'no' }}
+  CMAKE_GENERATOR: Ninja
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+  CMAKE_CXX_COMPILER_LAUNCHER: ccache
+  CCACHE_MAXSIZE: 500M
+
+jobs:
+  linux:
+    name: ${{ matrix.variant }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: gcc-shared
+            mpi: THREAD_MPI
+            options: -DPLUMED_MODULES=all -DPLUMED_ENABLE_THREAD_MPI=ON
+          - variant: gcc-static-mpi
+            mpi: MPI
+            options: -DPLUMED_MODULES=all -DBUILD_SHARED_LIBS=OFF -DPLUMED_ENABLE_MPI=ON
+          - variant: clang-serial
+            tests: -R '^(rt-make-|basic/rt(1|15|15-mklib|73|-cltools-misc|-plumed-action-large-step)$)'
+            options: >-
+              -DCMAKE_BUILD_TYPE=Debug -DBUILD_SHARED_LIBS=OFF
+              -DPLUMED_MODULES=none:+cltools:+colvar:+bias:+generic:+setup
+              -DPLUMED_ENABLE_THREAD_MPI=OFF -DPLUMED_ENABLE_ASMJIT=OFF
+              -DPLUMED_ENABLE_HDF5=OFF -DPLUMED_ENABLE_CHEMFILES=OFF
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: ~/.ccache
+          key: cmake-ubuntu24-${{ matrix.variant }}-${{ github.sha }}
+          restore-keys: cmake-ubuntu24-${{ matrix.variant }}-
+
+      - uses: ./.github/actions/linux-setup
+        with:
+          ccache: true
+          mpi: ${{ matrix.mpi == 'MPI' }}
+          free-space: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up compilers and dependencies
+        run: |
+          sudo apt-get install -y ninja-build vim zlib1g-dev
+          if [[ "${{ matrix.variant }}" == clang-serial ]]; then
+            python -m pip install cmake==3.24.3
+            echo "CC=clang" >> "$GITHUB_ENV"
+            echo "CXX=clang++" >> "$GITHUB_ENV"
+          else
+            python -m pip install 'pybind11>=3.0' -r python/requirements_run.txt
+            echo "CMAKE_PREFIX_PATH=$(python -m pybind11 --cmakedir)" >> "$GITHUB_ENV"
+            # Check MPI discovery and propagation without compiler wrappers.
+            echo "CC=gcc" >> "$GITHUB_ENV"
+            echo "CXX=g++" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build and install PLUMED
+        env:
+          FEATURES: ${{ matrix.variant == 'clang-serial' && 'OFF' || 'ON' }}
+        run: |
+          cmake -S . -B build -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/plumed" \
+            -DCMAKE_INSTALL_LIBDIR=lib -DPLUMED_GPU_BACKEND=OFF \
+            -DPLUMED_ENABLE_{OPENMP,BLAS,LAPACK,ZLIB,BOOST,FFTW,PYTHON}="$FEATURES" \
+            ${{ matrix.options }}
+          cmake --build build
+          build/bin/plumed --no-mpi info --version
+          cmake --install build
+          if [[ "${{ matrix.variant }}" != clang-serial ]]; then
+            vimdir="$RUNNER_TEMP/plumed/lib/plumed/vim"
+            "$RUNNER_TEMP/plumed/bin/plumed" --no-mpi gen_vim --outdir "$vimdir" --template-dir "$vimdir/templates"
+          fi
+          echo "$RUNNER_TEMP/plumed/bin" >> "$GITHUB_PATH"
+
+      - name: Build downstream C and C++ programs
+        run: |
+          consumer=$(mktemp -d)
+          cat > "$consumer/CMakeLists.txt" <<'CMAKE'
+          cmake_minimum_required(VERSION 3.24)
+          project(plumed-tests LANGUAGES C CXX)
+          find_package(plumed CONFIG REQUIRED)
+          enable_testing()
+          set(regtest "$ENV{GITHUB_WORKSPACE}/regtest")
+
+          if(EXPECT_MPI)
+            foreach(feature ${EXPECT_MPI} OPENMP BLAS LAPACK ZLIB BOOST FFTW PYTHON)
+              if(NOT PLUMED_HAVE_${feature})
+                message(FATAL_ERROR "Missing PLUMED_HAVE_${feature}")
+              endif()
+            endforeach()
+          elseif(PLUMED_HAVE_MPI OR PLUMED_HAVE_THREAD_MPI)
+            message(FATAL_ERROR "Expected a serial PLUMED installation")
+          endif()
+
+          function(add_host name source)
+            set(dir "${regtest}/basic/${name}")
+            set(work "${CMAKE_CURRENT_BINARY_DIR}/${name}-run")
+            file(MAKE_DIRECTORY "${work}")
+            add_executable(${name} "${dir}/${source}")
+            target_link_libraries(${name} PRIVATE PLUMED::plumed)
+            add_test(NAME ${name} COMMAND ${name} WORKING_DIRECTORY "${work}")
+            set_tests_properties(${name} PROPERTIES ENVIRONMENT "PLUMED_STACK_TRACE=no")
+            foreach(output testfile testme2 error_codes)
+              add_test(NAME ${name}/${output} COMMAND diff -u "${dir}/${output}.reference" "${work}/${output}")
+              set_tests_properties(${name}/${output} PROPERTIES DEPENDS ${name})
+            endforeach()
+          endfunction()
+          add_host(rt-make-c11 main.c)
+          add_host(rt-make-c-c++ main.cpp)
+
+          get_target_property(library PLUMED::plumed TYPE)
+          if(library STREQUAL "SHARED_LIBRARY")
+            set(kernel "PLUMED_KERNEL=$<TARGET_FILE:PLUMED::plumed>")
+          endif()
+
+          file(GLOB configs RELATIVE "${regtest}" "${regtest}/*/rt*/config")
+          foreach(config IN LISTS configs)
+            get_filename_component(name "${config}" DIRECTORY)
+            file(STRINGS "${regtest}/${config}" cli REGEX "^type=(driver|plumed|simplemd|sum_hills)$")
+            if(NOT cli OR (name STREQUAL "basic/rt-plumed" AND NOT kernel))
+              continue()
+            endif()
+            add_test(NAME "${name}" COMMAND bash -o pipefail ../../scripts/run WORKING_DIRECTORY "${regtest}/${name}")
+            set_tests_properties("${name}" PROPERTIES ENVIRONMENT "${kernel}"
+              FAIL_REGULAR_EXPRESSION "FAILURE" SKIP_REGULAR_EXPRESSION "NOT_APPLICABLE;SKIP_ON_CI;DEFERRED")
+          endforeach()
+          CMAKE
+          cmake -S "$consumer" -B tests -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/plumed" -DEXPECT_MPI="${{ matrix.mpi }}"
+          cmake --build tests
+
+      - name: Run regressions against the installation
+        env:
+          PLUMED_CLI_PROGRAM_NAME: ${{ runner.temp }}/plumed/bin/plumed
+          # An absolute mpiexec path prepends /usr/bin to PATH on Open MPI.
+          PLUMED_MPIRUN: ${{ matrix.mpi == 'MPI' && 'mpiexec' || '' }}
+        run: |
+          ctest --test-dir tests --parallel 2 --timeout 600 --no-tests=error \
+            --output-on-failure --output-junit results.xml ${{ matrix.tests }}
+
+      - name: Require the optional modules to run their tests
+        if: matrix.variant != 'clang-serial'
+        run: |
+          for module in drr fourier pycv; do
+            .ci/check-module-regtests "regtest/$module"
+          done
+
+      - name: Test the shared library and extension ABI
+        if: matrix.variant == 'gcc-shared'
+        run: |
+          prefix="$RUNNER_TEMP/plumed"
+          export PKG_CONFIG_PATH="$prefix/lib/pkgconfig"
+          cc -I"$prefix/include/plumed/wrapper" .ci/plumed-dlopen-host.c \
+            $(pkg-config --cflags --libs plumed) -o host
+          LD_LIBRARY_PATH="$prefix/lib:$LD_LIBRARY_PATH" ./host --env
+          cc -I"$prefix/include/plumed/wrapper" -D__PLUMED_HAS_DLOPEN \
+            -D__PLUMED_WRAPPER_LINK_RUNTIME=1 -D__PLUMED_WRAPPER_IMPLEMENTATION=1 \
+            .ci/plumed-dlopen-host.c -ldl -o runtime
+          ./runtime "$prefix/lib/libplumed.so"
+          python extensions/tests/registration_abi.py --base "$prefix"
+          CPLUS_INCLUDE_PATH="$prefix/include/plumed" python extensions/tests/lifetime.py --base "$prefix"
+
+      - name: Run pycv from Python
+        if: matrix.variant == 'gcc-shared'
+        run: |
+          export PLUMED_KERNEL="$RUNNER_TEMP/plumed/lib/libplumed.so"
+          plumed_default_kernel="$PLUMED_KERNEL" python -m pip install pytest ./python
+          cd regtest/pycv/pythontests
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
+
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: cmake-${{ matrix.variant }}-results
+          path: |
+            tests/results.xml
+            tests/Testing/Temporary/
