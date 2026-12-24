@@ -90,7 +90,7 @@ if(PLUMED_ENABLE_THREAD_MPI)
 endif()
 
 if(PLUMED_ENABLE_OPENMP)
-  find_package(OpenMP QUIET COMPONENTS CXX)
+  find_package(OpenMP 3.0 QUIET COMPONENTS CXX)
 endif()
 plumed_resolve(OPENMP OpenMP_CXX_FOUND)
 if(PLUMED_ENABLE_ZLIB)
